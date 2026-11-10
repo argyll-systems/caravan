@@ -7,8 +7,7 @@ import (
 
 // TableLookup looks up one Table value for each message
 func (p StreamPipeline[Msg]) TableLookup[Key comparable, Value any](
-	tbl table.Table[Key, Value], col table.ColumnName,
-	key table.KeySelector[Msg, Key],
+	tbl table.Table[Key, Value], col table.ColumnName, key table.KeySelector[Msg, Key],
 ) (StreamPipeline[Value], error) {
 	processor, err := node.TableLookup(tbl, col, key)
 	if err != nil {
@@ -39,8 +38,7 @@ func (p StreamPipeline[Msg]) TableUpdate[Key comparable, Value any](
 func (p StreamPipeline[Msg]) TableAggregate[
 	Agg any, Key comparable, Value any,
 ](
-	init Agg, fn func(Agg, Msg) Agg, toRow func(Agg) (Key, []Value),
-	set table.Setter[Key, Value],
+	init Agg, fn func(Agg, Msg) Agg, toRow func(Agg) (Key, []Value), set table.Setter[Key, Value],
 ) StreamPipeline[Agg] {
 	return p.process(node.TableAggregate(init, fn, toRow, set))
 }
@@ -54,8 +52,8 @@ func (p StreamPipeline[Msg]) TableFilter[Key comparable, Value any](
 
 // TableJoin joins messages with values from a Table
 func (p StreamPipeline[Msg]) TableJoin[Key comparable, Value, Out any](
-	tbl table.Table[Key, Value], cols []table.ColumnName,
-	key table.KeySelector[Msg, Key], fn func(Msg, []Value) Out,
+	tbl table.Table[Key, Value], cols []table.ColumnName, key table.KeySelector[Msg, Key],
+	fn func(Msg, []Value) Out,
 ) (StreamPipeline[Out], error) {
 	processor, err := node.TableJoin(tbl, cols, key, fn)
 	if err != nil {

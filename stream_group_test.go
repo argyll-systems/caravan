@@ -30,9 +30,21 @@ func TestGroupBy(t *testing.T) {
 	go func() {
 		p := in.NewProducer()
 		defer p.Close()
-		p.Send() <- event{UserID: "alice", Action: "login", Value: 1}
-		p.Send() <- event{UserID: "bob", Action: "click", Value: 2}
-		p.Send() <- event{UserID: "alice", Action: "logout", Value: 3}
+		p.Send() <- event{
+			UserID: "alice",
+			Action: "login",
+			Value:  1,
+		}
+		p.Send() <- event{
+			UserID: "bob",
+			Action: "click",
+			Value:  2,
+		}
+		p.Send() <- event{
+			UserID: "alice",
+			Action: "logout",
+			Value:  3,
+		}
 	}()
 
 	c := out.NewConsumer()
@@ -74,9 +86,21 @@ func TestGroupedKeyExtractor(t *testing.T) {
 	go func() {
 		p := in.NewProducer()
 		defer p.Close()
-		p.Send() <- event{UserID: "alice", Action: "login", Value: 1}
-		p.Send() <- event{UserID: "bob", Action: "click", Value: 2}
-		p.Send() <- event{UserID: "alice", Action: "logout", Value: 3}
+		p.Send() <- event{
+			UserID: "alice",
+			Action: "login",
+			Value:  1,
+		}
+		p.Send() <- event{
+			UserID: "bob",
+			Action: "click",
+			Value:  2,
+		}
+		p.Send() <- event{
+			UserID: "alice",
+			Action: "logout",
+			Value:  3,
+		}
 	}()
 
 	c := out.NewConsumer()
@@ -105,8 +129,16 @@ func TestGroupedMessageExtractor(t *testing.T) {
 	go func() {
 		p := in.NewProducer()
 		defer p.Close()
-		p.Send() <- event{UserID: "alice", Action: "login", Value: 1}
-		p.Send() <- event{UserID: "bob", Action: "click", Value: 2}
+		p.Send() <- event{
+			UserID: "alice",
+			Action: "login",
+			Value:  1,
+		}
+		p.Send() <- event{
+			UserID: "bob",
+			Action: "click",
+			Value:  2,
+		}
 	}()
 
 	c := out.NewConsumer()
@@ -187,11 +219,31 @@ func TestGroupByWithAggregation(t *testing.T) {
 	go func() {
 		p := in.NewProducer()
 		defer p.Close()
-		p.Send() <- event{UserID: "alice", Action: "login", Value: 1}
-		p.Send() <- event{UserID: "bob", Action: "click", Value: 2}
-		p.Send() <- event{UserID: "alice", Action: "logout", Value: 3}
-		p.Send() <- event{UserID: "alice", Action: "click", Value: 4}
-		p.Send() <- event{UserID: "bob", Action: "logout", Value: 5}
+		p.Send() <- event{
+			UserID: "alice",
+			Action: "login",
+			Value:  1,
+		}
+		p.Send() <- event{
+			UserID: "bob",
+			Action: "click",
+			Value:  2,
+		}
+		p.Send() <- event{
+			UserID: "alice",
+			Action: "logout",
+			Value:  3,
+		}
+		p.Send() <- event{
+			UserID: "alice",
+			Action: "click",
+			Value:  4,
+		}
+		p.Send() <- event{
+			UserID: "bob",
+			Action: "logout",
+			Value:  5,
+		}
 	}()
 
 	c := out.NewConsumer()

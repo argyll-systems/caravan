@@ -56,7 +56,6 @@ func producerDebugFinalizer[Msg any](p *producer[Msg]) {
 	select {
 	case <-p.IsClosed():
 	default:
-		slog.Debug(errProducerNotClosed.Error(),
-			slog.Uint64("producer_id", p.id))
+		slog.Debug(errProducerNotClosed.Error(), slog.Uint64("producer_id", p.id))
 	}
 }

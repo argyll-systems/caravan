@@ -18,8 +18,7 @@ func Merge[Out any](
 
 // ZipWith combines two streams using a custom combiner function
 func ZipWith[Left, Right, Out any](
-	left stream.Processor[stream.Source, Left],
-	right stream.Processor[stream.Source, Right],
+	left stream.Processor[stream.Source, Left], right stream.Processor[stream.Source, Right],
 	combiner func(Left, Right) Out,
 ) stream.Processor[stream.Source, Out] {
 	return func(c *context.Context[stream.Source, Out]) {
@@ -46,11 +45,10 @@ func ZipWith[Left, Right, Out any](
 	}
 }
 
-// CombineLatest combines two streams by emitting whenever either stream
-// produces a value, using the latest value from each stream
+// CombineLatest combines two streams by emitting whenever either stream produces a value, using the
+// latest value from each stream
 func CombineLatest[Left, Right, Out any](
-	left stream.Processor[stream.Source, Left],
-	right stream.Processor[stream.Source, Right],
+	left stream.Processor[stream.Source, Left], right stream.Processor[stream.Source, Right],
 	combiner func(Left, Right) Out,
 ) stream.Processor[stream.Source, Out] {
 	return func(c *context.Context[stream.Source, Out]) {
@@ -104,10 +102,8 @@ func CombineLatest[Left, Right, Out any](
 
 // Join combines paired messages that satisfy a predicate
 func Join[Left, Right, Out any](
-	left stream.Processor[stream.Source, Left],
-	right stream.Processor[stream.Source, Right],
-	pred func(Left, Right) bool,
-	join func(Left, Right) Out,
+	left stream.Processor[stream.Source, Left], right stream.Processor[stream.Source, Right],
+	pred func(Left, Right) bool, join func(Left, Right) Out,
 ) stream.Processor[stream.Source, Out] {
 	return func(c *context.Context[stream.Source, Out]) {
 		leftOut, rightOut := startBinaryProcessors(c, left, right)
@@ -146,8 +142,7 @@ func Join[Left, Right, Out any](
 
 // startBinaryProcessors sets up two processors with their output channels
 func startBinaryProcessors[Left, Right, Out any](
-	c *context.Context[stream.Source, Out],
-	left stream.Processor[stream.Source, Left],
+	c *context.Context[stream.Source, Out], left stream.Processor[stream.Source, Left],
 	right stream.Processor[stream.Source, Right],
 ) (chan Left, chan Right) {
 	leftOut := make(chan Left)

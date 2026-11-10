@@ -19,8 +19,5 @@ func Sink[Msg any]() stream.Processor[Msg, stream.Sink] {
 
 // SinkInto consumes messages by sending them to a channel
 func SinkInto[Msg any](ch chan<- Msg) stream.Processor[Msg, stream.Sink] {
-	return _stream.Bind(
-		SidechainTo(ch),
-		Sink[Msg](),
-	)
+	return _stream.Bind(SidechainTo(ch), Sink[Msg]())
 }

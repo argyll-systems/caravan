@@ -44,9 +44,7 @@ func example1BatchUpdates() {
 	fmt.Println("--------------------------------")
 
 	// Create table and updater for orders
-	ordersTable, _ := caravan.NewTable[string, string](
-		"id", "user_id", "amount", "status",
-	)
+	ordersTable, _ := caravan.NewTable[string, string]("id", "user_id", "amount", "status")
 
 	orderUpdater, _ := caravan.NewTableUpdater(
 		ordersTable,
@@ -108,9 +106,7 @@ func example1BatchUpdates() {
 			totalOrders += len(batch)
 			fmt.Printf("Batch %d: Updated %d orders\n", batchCount, len(batch))
 		case <-timeout:
-			fmt.Printf("Total: %d batches, %d orders\n\n",
-				batchCount, totalOrders,
-			)
+			fmt.Printf("Total: %d batches, %d orders\n\n", batchCount, totalOrders)
 			return
 		}
 	}
@@ -137,9 +133,7 @@ func example2TableScan() {
 	// Stream: Scan multiple orders at once
 	pipeline, _ := caravan.TopicConsumer(lookupRequestsIn).
 		TableScan(
-			ordersTable,
-			"amount",
-			func(keys []string) []string { return keys },
+			ordersTable, "amount", func(keys []string) []string { return keys },
 		)
 	s := pipeline.TopicProducer(amountsOut)
 
@@ -177,9 +171,7 @@ func example3Aggregations() {
 	fmt.Println("----------------------------------------------------")
 
 	// Create table for aggregated stats
-	statsTable, _ := caravan.NewTable[string, string](
-		"user_id", "order_count", "total_amount",
-	)
+	statsTable, _ := caravan.NewTable[string, string]("user_id", "order_count", "total_amount")
 	setter, _ := statsTable.Setter("user_id", "order_count", "total_amount")
 
 	// Create topics
@@ -190,7 +182,11 @@ func example3Aggregations() {
 	s := caravan.TopicConsumer(ordersIn).
 		Filter(func(o *Order) bool { return o.UserID == "user-1" }).
 		TableAggregate(
-			&UserStats{UserID: "user-1", OrderCount: 0, TotalAmount: 0},
+			&UserStats{
+				UserID:      "user-1",
+				OrderCount:  0,
+				TotalAmount: 0,
+			},
 			func(stats *UserStats, order *Order) *UserStats {
 				return &UserStats{
 					UserID:      order.UserID,
@@ -217,10 +213,30 @@ func example3Aggregations() {
 		p := ordersIn.NewProducer()
 		defer p.Close()
 		orders := []*Order{
-			{ID: "order-1", UserID: "user-1", Amount: 100, Status: "pending"},
-			{ID: "order-2", UserID: "user-2", Amount: 200, Status: "pending"},
-			{ID: "order-3", UserID: "user-1", Amount: 150, Status: "pending"},
-			{ID: "order-4", UserID: "user-1", Amount: 300, Status: "pending"},
+			{
+				ID:     "order-1",
+				UserID: "user-1",
+				Amount: 100,
+				Status: "pending",
+			},
+			{
+				ID:     "order-2",
+				UserID: "user-2",
+				Amount: 200,
+				Status: "pending",
+			},
+			{
+				ID:     "order-3",
+				UserID: "user-1",
+				Amount: 150,
+				Status: "pending",
+			},
+			{
+				ID:     "order-4",
+				UserID: "user-1",
+				Amount: 300,
+				Status: "pending",
+			},
 		}
 		for _, order := range orders {
 			p.Send() <- order
@@ -242,9 +258,7 @@ func example3Aggregations() {
 			// Check final table state
 			getter, _ := statsTable.Getter("order_count", "total_amount")
 			vals, _ := getter("user-1")
-			fmt.Printf("\nFinal table state - Orders: %s, Total: $%s\n\n",
-				vals[0], vals[1],
-			)
+			fmt.Printf("\nFinal table state - Orders: %s, Total: $%s\n\n", vals[0], vals[1])
 			return
 		}
 	}
@@ -255,9 +269,7 @@ func example4ComplexWorkflow() {
 	fmt.Println("-------------------------------------------------------------")
 
 	// Create tables
-	ordersTable, _ := caravan.NewTable[string, string](
-		"id", "user_id", "amount",
-	)
+	ordersTable, _ := caravan.NewTable[string, string]("id", "user_id", "amount")
 	statsTable, _ := caravan.NewTable[string, string]("user_id", "total")
 	statsSetter, _ := statsTable.Setter("user_id", "total")
 
@@ -294,9 +306,7 @@ func example4ComplexWorkflow() {
 		Scan(func(totals map[string]int, o *Order) map[string]int {
 			totals[o.UserID] += o.Amount
 			// Update stats table
-			statsSetter(
-				o.UserID, o.UserID, fmt.Sprintf("%d", totals[o.UserID]),
-			)
+			statsSetter(o.UserID, o.UserID, fmt.Sprintf("%d", totals[o.UserID]))
 			return totals
 		}).
 		TopicProducer(statsOut)
@@ -309,13 +319,43 @@ func example4ComplexWorkflow() {
 		p := ordersIn.NewProducer()
 		defer p.Close()
 		orders := []*Order{
-			{ID: "order-1", UserID: "alice", Amount: 100, Status: "pending"},
+			{
+				ID:     "order-1",
+				UserID: "alice",
+				Amount: 100,
+				Status: "pending",
+			},
 			// duplicate
-			{ID: "order-1", UserID: "alice", Amount: 100, Status: "pending"},
-			{ID: "order-2", UserID: "bob", Amount: 200, Status: "pending"},
-			{ID: "order-3", UserID: "alice", Amount: 150, Status: "pending"},
-			{ID: "order-2", UserID: "bob", Amount: 200, Status: "pending"}, // duplicate
-			{ID: "order-4", UserID: "bob", Amount: 300, Status: "pending"},
+			{
+				ID:     "order-1",
+				UserID: "alice",
+				Amount: 100,
+				Status: "pending",
+			},
+			{
+				ID:     "order-2",
+				UserID: "bob",
+				Amount: 200,
+				Status: "pending",
+			},
+			{
+				ID:     "order-3",
+				UserID: "alice",
+				Amount: 150,
+				Status: "pending",
+			},
+			{
+				ID:     "order-2",
+				UserID: "bob",
+				Amount: 200,
+				Status: "pending",
+			}, // duplicate
+			{
+				ID:     "order-4",
+				UserID: "bob",
+				Amount: 300,
+				Status: "pending",
+			},
 		}
 		for _, order := range orders {
 			p.Send() <- order
@@ -337,9 +377,7 @@ func example4ComplexWorkflow() {
 		case <-timeout:
 			fmt.Printf("\nFinal totals: alice=$%d, bob=$%d\n",
 				lastTotals["alice"], lastTotals["bob"])
-			fmt.Println(
-				"\nDemonstrated: dedupe, batching, table updates, aggregation",
-			)
+			fmt.Println("\nDemonstrated: dedupe, batching, table updates, aggregation")
 			return
 		}
 	}

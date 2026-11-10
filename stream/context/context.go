@@ -60,16 +60,12 @@ func With[OldIn, OldOut, In, Out any](
 }
 
 // WithIn returns a Context with a replacement input channel
-func WithIn[OldIn, Out, In any](
-	c *Context[OldIn, Out], in chan In,
-) *Context[In, Out] {
+func WithIn[OldIn, Out, In any](c *Context[OldIn, Out], in chan In) *Context[In, Out] {
 	return New(c.Done, c.Monitor, in, c.Out)
 }
 
 // WithOut returns a Context with a replacement output channel
-func WithOut[In, OldOut, Out any](
-	c *Context[In, OldOut], out chan Out,
-) *Context[In, Out] {
+func WithOut[In, OldOut, Out any](c *Context[In, OldOut], out chan Out) *Context[In, Out] {
 	return New(c.Done, c.Monitor, c.In, out)
 }
 

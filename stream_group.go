@@ -25,7 +25,10 @@ func (p StreamPipeline[Msg]) GroupBy[Key comparable](
 	fn func(Msg) Key,
 ) GroupedPipeline[Msg, Key] {
 	group := node.Map(func(msg Msg) *Grouped[Msg, Key] {
-		return &Grouped[Msg, Key]{Message: msg, Key: fn(msg)}
+		return &Grouped[Msg, Key]{
+			Message: msg,
+			Key:     fn(msg),
+		}
 	})
 	return GroupedPipeline[Msg, Key]{
 		source: _stream.Bind(p.source, group),
@@ -56,10 +59,6 @@ func (g GroupedPipeline[Msg, Key]) ScanFrom[Out any](
 }
 
 // TopicProducer completes a grouped Stream by sending messages to a Topic
-func (g GroupedPipeline[Msg, Key]) TopicProducer(
-	t topic.Topic[*Grouped[Msg, Key]],
-) stream.Stream {
-	return _stream.New(
-		_stream.Bind(g.source, node.TopicProducer(t)),
-	)
+func (g GroupedPipeline[Msg, Key]) TopicProducer(t topic.Topic[*Grouped[Msg, Key]]) stream.Stream {
+	return _stream.New(_stream.Bind(g.source, node.TopicProducer(t)))
 }

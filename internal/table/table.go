@@ -15,9 +15,7 @@ type store[Key comparable, Value any] struct {
 }
 
 // New returns an empty Table with the provided columns
-func New[Key comparable, Value any](
-	cols ...table.ColumnName,
-) (table.Table[Key, Value], error) {
+func New[Key comparable, Value any](cols ...table.ColumnName) (table.Table[Key, Value], error) {
 	if err := checkColumnDuplicates(cols); err != nil {
 		return nil, err
 	}
@@ -38,9 +36,7 @@ func (s *store[_, _]) Columns() []table.ColumnName {
 }
 
 // Getter returns a row reader for the selected Columns
-func (s *store[Key, Value]) Getter(
-	cols ...table.ColumnName,
-) (table.Getter[Key, Value], error) {
+func (s *store[Key, Value]) Getter(cols ...table.ColumnName) (table.Getter[Key, Value], error) {
 	indexes, err := s.columnIndexes(cols)
 	if err != nil {
 		return nil, err
@@ -61,9 +57,7 @@ func (s *store[Key, Value]) Getter(
 }
 
 // Setter returns a row writer for the selected Columns
-func (s *store[Key, Value]) Setter(
-	cols ...table.ColumnName,
-) (table.Setter[Key, Value], error) {
+func (s *store[Key, Value]) Setter(cols ...table.ColumnName) (table.Setter[Key, Value], error) {
 	indexes, err := s.columnIndexes(cols)
 	if err != nil {
 		return nil, err

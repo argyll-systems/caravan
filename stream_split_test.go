@@ -17,12 +17,10 @@ func TestSplit(t *testing.T) {
 	pipeline := caravan.TopicConsumer(inTopic)
 	s := pipeline.
 		Split(
-			pipeline.
-				Branch().
+			pipeline.Branch().
 				Map(func(i int) int { return i + 1 }).
 				TopicProducer(outTopic),
-			pipeline.
-				Branch().
+			pipeline.Branch().
 				Map(func(i int) int { return i * 2 }).
 				TopicProducer(outTopic),
 		).

@@ -13,9 +13,7 @@ func TestBuffer(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[[]int]()
 
-	s := caravan.TopicConsumer(in).
-		Buffer(3, time.Second).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Buffer(3, time.Second).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()

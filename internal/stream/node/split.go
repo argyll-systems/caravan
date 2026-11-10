@@ -9,14 +9,10 @@ import (
 )
 
 // Split forwards every message through each Processor
-func Split[In, Out any](
-	p ...stream.Processor[In, Out],
-) stream.Processor[In, stream.Sink] {
+func Split[In, Out any](p ...stream.Processor[In, Out]) stream.Processor[In, stream.Sink] {
 	return func(c *context.Context[In, stream.Sink]) {
 		sink := make(chan Out)
-		Sink[Out]().Start(
-			context.With(c, sink, make(chan stream.Sink)),
-		)
+		Sink[Out]().Start(context.With(c, sink, make(chan stream.Sink)))
 
 		handoff := make([]chan In, len(p))
 		for i, proc := range p {

@@ -7,8 +7,8 @@ import (
 	"github.com/kode4food/caravan/stream/context"
 )
 
-// Window constructs a Processor that collects messages into time-based
-// windows. Emits a batch every duration, regardless of size
+// Window constructs a Processor that collects messages into time-based windows. Emits a batch every
+// duration, regardless of size
 func Window[Msg any](duration time.Duration) stream.Processor[Msg, []Msg] {
 	return func(c *context.Context[Msg, []Msg]) {
 		ticker := time.NewTicker(duration)
@@ -40,8 +40,8 @@ func Window[Msg any](duration time.Duration) stream.Processor[Msg, []Msg] {
 	}
 }
 
-// SlidingWindow constructs a Processor that collects messages into sliding
-// windows of a fixed size. Emits a new window after each message
+// SlidingWindow constructs a Processor that collects messages into sliding windows of a fixed size.
+// Emits a new window after each message
 func SlidingWindow[Msg any](size int) stream.Processor[Msg, []Msg] {
 	return func(c *context.Context[Msg, []Msg]) {
 		window := make([]Msg, 0, size)

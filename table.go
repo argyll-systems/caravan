@@ -14,8 +14,7 @@ func NewTable[Key comparable, Value any](
 
 // NewTableUpdater returns an Updater for the provided key and columns
 func NewTableUpdater[Msg any, Key comparable, Value any](
-	tbl table.Table[Key, Value], key table.KeySelector[Msg, Key],
-	cols ...table.Column[Msg, Value],
+	tbl table.Table[Key, Value], key table.KeySelector[Msg, Key], cols ...table.Column[Msg, Value],
 ) (table.Updater[Msg, Key, Value], error) {
 	return _table.NewUpdater(tbl, key, cols...)
 }

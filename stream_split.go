@@ -42,16 +42,12 @@ func (b StreamBranch[In, From]) Map[To any](
 }
 
 // TopicProducer sends Stream branch messages to a Topic
-func (b StreamBranch[In, Msg]) TopicProducer(
-	t topic.Topic[Msg],
-) StreamBranch[In, Msg] {
+func (b StreamBranch[In, Msg]) TopicProducer(t topic.Topic[Msg]) StreamBranch[In, Msg] {
 	return b.process(node.TopicProducer(t))
 }
 
 // Split sends each message through every provided branch
-func (p StreamPipeline[Msg]) Split[Out any](
-	branches ...StreamBranch[Msg, Out],
-) stream.Stream {
+func (p StreamPipeline[Msg]) Split[Out any](branches ...StreamBranch[Msg, Out]) stream.Stream {
 	processors := make([]stream.Processor[Msg, Out], len(branches))
 	for i, branch := range branches {
 		processors[i] = branch.processor

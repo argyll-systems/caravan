@@ -48,15 +48,15 @@ func TestTableUpdate(t *testing.T) {
 
 	in := caravan.NewTopic[updaterMessage]()
 	out := caravan.NewTopic[updaterMessage]()
-	running := caravan.TopicConsumer(in).
-		TableUpdate(updater).
-		TopicProducer(out).
-		Start()
+	running := caravan.TopicConsumer(in).TableUpdate(updater).TopicProducer(out).Start()
 	defer running.Stop()
 
 	producer := in.NewProducer()
 	defer producer.Close()
-	msg := updaterMessage{ID: "message-1", Value: 42}
+	msg := updaterMessage{
+		ID:    "message-1",
+		Value: 42,
+	}
 	producer.Send() <- msg
 
 	consumer := out.NewConsumer()

@@ -29,10 +29,7 @@ type (
 	}
 )
 
-func newTestTable() (
-	table.Table[string, string],
-	table.Updater[*row, string, string],
-) {
+func newTestTable() (table.Table[string, string], table.Updater[*row, string, string]) {
 	tbl, _ := caravan.NewTable[string, string]("id", "name", "value")
 
 	updater, _ := caravan.NewTableUpdater(tbl,
@@ -162,9 +159,21 @@ func TestTableScan(t *testing.T) {
 	tbl, updater := newTestTable()
 
 	// Populate table with multiple entries
-	updater.Update(&row{id: "id1", name: "name1", value: "value1"})
-	updater.Update(&row{id: "id2", name: "name2", value: "value2"})
-	updater.Update(&row{id: "id3", name: "name3", value: "value3"})
+	updater.Update(&row{
+		id:    "id1",
+		name:  "name1",
+		value: "value1",
+	})
+	updater.Update(&row{
+		id:    "id2",
+		name:  "name2",
+		value: "value2",
+	})
+	updater.Update(&row{
+		id:    "id3",
+		name:  "name3",
+		value: "value3",
+	})
 
 	// Scanner that returns multiple keys
 	scanner, err := node.TableScan(tbl, "value",
@@ -208,8 +217,16 @@ func TestTableBatchUpdate(t *testing.T) {
 
 	// Send batch of rows
 	batch := []*row{
-		{id: "id1", name: "name1", value: "value1"},
-		{id: "id2", name: "name2", value: "value2"},
+		{
+			id:    "id1",
+			name:  "name1",
+			value: "value1",
+		},
+		{
+			id:    "id2",
+			name:  "name2",
+			value: "value2",
+		},
 	}
 	in <- batch
 
@@ -273,8 +290,16 @@ func TestTableFilter(t *testing.T) {
 
 	tbl, updater := newTestTable()
 
-	updater.Update(&row{id: "id1", name: "name1", value: "value1"})
-	updater.Update(&row{id: "id2", name: "name2", value: "value2"})
+	updater.Update(&row{
+		id:    "id1",
+		name:  "name1",
+		value: "value1",
+	})
+	updater.Update(&row{
+		id:    "id2",
+		name:  "name2",
+		value: "value2",
+	})
 
 	filter := node.TableFilter(tbl, func(id string) string {
 		return id
@@ -303,8 +328,16 @@ func TestTableJoin(t *testing.T) {
 
 	tbl, updater := newTestTable()
 
-	updater.Update(&row{id: "id1", name: "name1", value: "value1"})
-	updater.Update(&row{id: "id2", name: "name2", value: "value2"})
+	updater.Update(&row{
+		id:    "id1",
+		name:  "name1",
+		value: "value1",
+	})
+	updater.Update(&row{
+		id:    "id2",
+		name:  "name2",
+		value: "value2",
+	})
 
 	joiner, err := node.TableJoin(
 		tbl,
@@ -351,8 +384,16 @@ func TestTableDelete(t *testing.T) {
 
 	tbl, updater := newTestTable()
 
-	updater.Update(&row{id: "id1", name: "name1", value: "value1"})
-	updater.Update(&row{id: "id2", name: "name2", value: "value2"})
+	updater.Update(&row{
+		id:    "id1",
+		name:  "name1",
+		value: "value1",
+	})
+	updater.Update(&row{
+		id:    "id2",
+		name:  "name2",
+		value: "value2",
+	})
 
 	deleter := node.TableDelete(tbl, func(id string) string {
 		return id
@@ -387,12 +428,18 @@ func TestTableWatch(t *testing.T) {
 	tbl, updater := newTestTable()
 	updates := make(chan string, 10)
 
-	updater.Update(&row{id: "id1", name: "name1", value: "value1"})
-	updater.Update(&row{id: "id2", name: "name2", value: "value2"})
+	updater.Update(&row{
+		id:    "id1",
+		name:  "name1",
+		value: "value1",
+	})
+	updater.Update(&row{
+		id:    "id2",
+		name:  "name2",
+		value: "value2",
+	})
 
-	watcher, err := node.TableWatch(
-		tbl, updates, []table.ColumnName{"name", "value"},
-	)
+	watcher, err := node.TableWatch(tbl, updates, []table.ColumnName{"name", "value"})
 	as.Nil(err)
 
 	done := make(chan context.Done)
@@ -431,9 +478,7 @@ func TestTableWatchWithMissingKey(t *testing.T) {
 	tbl, _ := newTestTable()
 	updates := make(chan string, 10)
 
-	watcher, err := node.TableWatch(
-		tbl, updates, []table.ColumnName{"name", "value"},
-	)
+	watcher, err := node.TableWatch(tbl, updates, []table.ColumnName{"name", "value"})
 	as.Nil(err)
 
 	done := make(chan context.Done)
@@ -508,7 +553,11 @@ func TestTableScanPartialError(t *testing.T) {
 	as := assert.New(t)
 
 	tbl, updater := newTestTable()
-	updater.Update(&row{id: "id1", name: "name1", value: "value1"})
+	updater.Update(&row{
+		id:    "id1",
+		name:  "name1",
+		value: "value1",
+	})
 
 	scanner, err := node.TableScan(tbl, "value",
 		func(keys []string) []string {
@@ -547,7 +596,11 @@ func TestTableScanInterruption(t *testing.T) {
 	as := assert.New(t)
 
 	tbl, updater := newTestTable()
-	updater.Update(&row{id: "id1", name: "name1", value: "value1"})
+	updater.Update(&row{
+		id:    "id1",
+		name:  "name1",
+		value: "value1",
+	})
 
 	scanner, err := node.TableScan(tbl, "value",
 		func(keys []string) []string {

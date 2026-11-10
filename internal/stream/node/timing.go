@@ -7,8 +7,8 @@ import (
 	"github.com/kode4food/caravan/stream/context"
 )
 
-// Throttle constructs a Processor that limits message emission to at most
-// one message per specified duration
+// Throttle constructs a Processor that limits message emission to at most one message per specified
+// duration
 func Throttle[Msg any](rate time.Duration) stream.Processor[Msg, Msg] {
 	return func(c *context.Context[Msg, Msg]) {
 		ticker := time.NewTicker(rate)
@@ -28,8 +28,8 @@ func Throttle[Msg any](rate time.Duration) stream.Processor[Msg, Msg] {
 	}
 }
 
-// Debounce constructs a Processor that emits a message only after the
-// specified duration has passed with no new messages arriving
+// Debounce constructs a Processor that emits a message only after the specified duration has passed
+// with no new messages arriving
 func Debounce[Msg any](d time.Duration) stream.Processor[Msg, Msg] {
 	return func(c *context.Context[Msg, Msg]) {
 		var timer *time.Timer
@@ -72,8 +72,8 @@ func Debounce[Msg any](d time.Duration) stream.Processor[Msg, Msg] {
 	}
 }
 
-// Delay constructs a Processor that delays each message by a fixed duration
-// before forwarding it downstream
+// Delay constructs a Processor that delays each message by a fixed duration before forwarding it
+// downstream
 func Delay[Msg any](d time.Duration) stream.Processor[Msg, Msg] {
 	return func(c *context.Context[Msg, Msg]) {
 		for {
@@ -90,8 +90,8 @@ func Delay[Msg any](d time.Duration) stream.Processor[Msg, Msg] {
 	}
 }
 
-// Sample emits at most one message per time period, dropping messages that
-// arrive while waiting for the next sample window
+// Sample emits at most one message per time period, dropping messages that arrive while waiting for
+// the next sample window
 func Sample[Msg any](period time.Duration) stream.Processor[Msg, Msg] {
 	return func(c *context.Context[Msg, Msg]) {
 		ticker := time.NewTicker(period)

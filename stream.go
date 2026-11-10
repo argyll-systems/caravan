@@ -50,8 +50,6 @@ func (p StreamPipeline[From]) process[To any](
 	}
 }
 
-func start[Msg any](
-	processor stream.Processor[stream.Source, Msg],
-) StreamPipeline[Msg] {
+func start[Msg any](processor stream.Processor[stream.Source, Msg]) StreamPipeline[Msg] {
 	return StreamPipeline[Msg]{source: processor}
 }

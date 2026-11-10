@@ -25,30 +25,31 @@ func Zip[Left, Right any](
 	left StreamPipeline[Left], right StreamPipeline[Right],
 ) StreamPipeline[Pair[Left, Right]] {
 	return ZipWith(left, right, func(l Left, r Right) Pair[Left, Right] {
-		return Pair[Left, Right]{Left: l, Right: r}
+		return Pair[Left, Right]{
+			Left:  l,
+			Right: r,
+		}
 	})
 }
 
 // ZipWith starts a Stream by combining paired messages from two pipelines
 func ZipWith[Left, Right, Out any](
-	left StreamPipeline[Left], right StreamPipeline[Right],
-	fn func(Left, Right) Out,
+	left StreamPipeline[Left], right StreamPipeline[Right], fn func(Left, Right) Out,
 ) StreamPipeline[Out] {
 	return start(node.ZipWith(left.source, right.source, fn))
 }
 
 // CombineLatest starts a Stream using the latest values from two pipelines
 func CombineLatest[Left, Right, Out any](
-	left StreamPipeline[Left], right StreamPipeline[Right],
-	fn func(Left, Right) Out,
+	left StreamPipeline[Left], right StreamPipeline[Right], fn func(Left, Right) Out,
 ) StreamPipeline[Out] {
 	return start(node.CombineLatest(left.source, right.source, fn))
 }
 
 // Join starts a Stream by joining matching messages from two pipelines
 func Join[Left, Right, Out any](
-	left StreamPipeline[Left], right StreamPipeline[Right],
-	pred func(Left, Right) bool, fn func(Left, Right) Out,
+	left StreamPipeline[Left], right StreamPipeline[Right], pred func(Left, Right) bool,
+	fn func(Left, Right) Out,
 ) StreamPipeline[Out] {
 	return start(node.Join(left.source, right.source, pred, fn))
 }

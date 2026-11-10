@@ -20,8 +20,7 @@ func TestJoinError(t *testing.T) {
 	out := caravan.NewTopic[int]()
 	joined := node.Join(
 		node.TopicConsumer(in), joinErrorProcessor(errors.New("error")),
-		func(l, r int) bool { return l > r },
-		func(l, r int) int { return l + r },
+		func(l, r int) bool { return l > r }, func(l, r int) int { return l + r },
 	)
 	root := _stream.Bind(joined, node.TopicProducer(out))
 	running := _stream.New(root).Start()

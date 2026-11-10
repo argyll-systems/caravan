@@ -17,9 +17,7 @@ func TestTake(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Take(3).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Take(3).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -73,9 +71,7 @@ func TestSkip(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Skip(5).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Skip(5).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -169,10 +165,22 @@ func TestDistinctBy(t *testing.T) {
 	go func() {
 		p := in.NewProducer()
 		defer p.Close()
-		p.Send() <- limitPerson{ID: 1, Name: "Alice"}
-		p.Send() <- limitPerson{ID: 1, Name: "Alice2"}
-		p.Send() <- limitPerson{ID: 2, Name: "Bob"}
-		p.Send() <- limitPerson{ID: 2, Name: "Bob2"}
+		p.Send() <- limitPerson{
+			ID:   1,
+			Name: "Alice",
+		}
+		p.Send() <- limitPerson{
+			ID:   1,
+			Name: "Alice2",
+		}
+		p.Send() <- limitPerson{
+			ID:   2,
+			Name: "Bob",
+		}
+		p.Send() <- limitPerson{
+			ID:   2,
+			Name: "Bob2",
+		}
 	}()
 
 	c := out.NewConsumer()

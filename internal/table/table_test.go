@@ -49,9 +49,7 @@ func TestTable(t *testing.T) {
 
 func TestBadTable(t *testing.T) {
 	as := assert.New(t)
-	tbl, err := caravan.NewTable[string, any](
-		"column-1", "column-2", "column-1",
-	)
+	tbl, err := caravan.NewTable[string, any]("column-1", "column-2", "column-1")
 	as.Nil(tbl)
 	as.ErrorIs(err, table.ErrDuplicateColumnName)
 	as.Contains(err.Error(), "column-1")

@@ -11,8 +11,7 @@ type updater[Msg any, Key comparable, Value any] struct {
 
 // NewUpdater returns an Updater for the provided selectors
 func NewUpdater[Msg any, Key comparable, Value any](
-	tbl table.Table[Key, Value], key table.KeySelector[Msg, Key],
-	cols ...table.Column[Msg, Value],
+	tbl table.Table[Key, Value], key table.KeySelector[Msg, Key], cols ...table.Column[Msg, Value],
 ) (table.Updater[Msg, Key, Value], error) {
 	names := make([]table.ColumnName, len(cols))
 	for i, c := range cols {
@@ -40,8 +39,8 @@ func (u *updater[Msg, _, Value]) Columns() []table.Column[Msg, Value] {
 	return u.columns
 }
 
-// Update adds or overwrites a message in the Table. The message is associated
-// with a Key that is selected from the message using the Table's KeySelector
+// Update adds or overwrites a message in the Table. The message is associated with a Key that is
+// selected from the message using the Table's KeySelector
 func (u *updater[Msg, _, Value]) Update(msg Msg) error {
 	k := u.key(msg)
 	row := make([]Value, len(u.columns))

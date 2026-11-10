@@ -13,9 +13,7 @@ func TestThrottle(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Throttle(100 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Throttle(100 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -46,9 +44,7 @@ func TestDebounce(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Debounce(100 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Debounce(100 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -83,9 +79,7 @@ func TestDebounceMultipleBursts(t *testing.T) {
 	in := caravan.NewTopic[string]()
 	out := caravan.NewTopic[string]()
 
-	s := caravan.TopicConsumer(in).
-		Debounce(50 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Debounce(50 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -141,9 +135,7 @@ func TestDebounceSingleMessage(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Debounce(50 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Debounce(50 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -172,9 +164,7 @@ func TestDelay(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Delay(100 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Delay(100 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -205,9 +195,7 @@ func TestSample(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Sample(100 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Sample(100 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -225,8 +213,8 @@ func TestSample(t *testing.T) {
 	c := out.NewConsumer()
 	defer c.Close()
 
-	// Should get sampled messages (roughly every 100ms)
-	// With 20ms spacing and 100ms sampling, we should get ~2-3 samples
+	// Should get sampled messages (roughly every 100ms) With 20ms spacing and 100ms sampling, we
+	// should get ~2-3 samples
 	var samples []int
 	timeout := time.After(500 * time.Millisecond)
 

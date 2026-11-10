@@ -63,9 +63,9 @@ func (t *topicState[Msg]) NewConsumer() topic.Consumer[Msg] {
 	return newConsumer(t.newCursor())
 }
 
-// get consumes a message starting at the specified virtual Offset within the
-// Topic. If the offset is no longer being retained, the next available offset
-// will be consumed. The actual offset read is returned
+// get consumes a message starting at the specified virtual Offset within the Topic. If the offset
+// is no longer being retained, the next available offset will be consumed. The actual offset read
+// is returned
 func (t *topicState[Msg]) get(o uint64) (Msg, uint64, bool) {
 	defer t.vacuumReady.Notify()
 	return t.log.get(o)

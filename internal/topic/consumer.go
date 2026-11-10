@@ -70,7 +70,6 @@ func consumerDebugFinalizer[Msg any](c *consumer[Msg]) {
 	select {
 	case <-c.IsClosed():
 	default:
-		slog.Debug(errConsumerNotClosed.Error(),
-			slog.Uint64("consumer_id", c.id))
+		slog.Debug(errConsumerNotClosed.Error(), slog.Uint64("consumer_id", c.id))
 	}
 }

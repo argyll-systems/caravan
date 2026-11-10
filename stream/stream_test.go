@@ -28,9 +28,7 @@ func TestProcessorStart(t *testing.T) {
 	)
 
 	monitor := make(chan context.Advice)
-	c := context.New[string, string](
-		make(chan context.Done), monitor, nil, nil,
-	)
+	c := context.New[string, string](make(chan context.Done), monitor, nil, nil)
 
 	p.Start(c)
 	time.Sleep(50 * time.Millisecond)

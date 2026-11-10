@@ -17,8 +17,7 @@ const (
 	locked
 )
 
-// DisableLock instructs the InitialMutex to ignore all subsequent calls to
-// Lock and Unlock
+// DisableLock instructs the InitialMutex to ignore all subsequent calls to Lock and Unlock
 func (m *InitialMutex) DisableLock() {
 	switch m.state.Load() {
 	case disabled:

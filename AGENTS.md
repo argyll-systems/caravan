@@ -81,11 +81,11 @@ Rules:
   functions.
 - Keep related methods together in call-chain order.
 - Run `goimports` on Go files.
-- Keep Go code and comments within 80 columns. Soft-wrap Markdown prose.
+- Keep Go code and comments within 100 columns. Soft-wrap Markdown prose.
 
 ### Structs and Control Flow
 
-- Use named fields in struct literals except single-field wrappers.
+- Use named fields in struct literals except single-field wrappers. A struct literal with two or more fields always wraps, one field per line, even when it fits on one line. A table row (an element of a slice, array, or map literal) may stay on one line when it fits within the line width. If any row of a table must wrap, every row of that table wraps.
 - Prefer guard clauses. Keep conditional nesting to one level unless early
   return duplicates work.
 - Use multi-assignment only for multiple results from one call.

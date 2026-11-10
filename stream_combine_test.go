@@ -16,9 +16,7 @@ func TestStreamBuilder(t *testing.T) {
 	inTopic := caravan.NewTopic[string]()
 	outTopic := caravan.NewTopic[string]()
 
-	s := caravan.TopicConsumer(inTopic).
-		TopicProducer(outTopic).
-		Start()
+	s := caravan.TopicConsumer(inTopic).TopicProducer(outTopic).Start()
 
 	as.NotNil(s)
 	p := inTopic.NewProducer()
@@ -110,11 +108,7 @@ func TestZip(t *testing.T) {
 	right := caravan.NewTopic[string]()
 	out := caravan.NewTopic[caravan.Pair[int, string]]()
 
-	s := caravan.Zip(
-		caravan.TopicConsumer(left),
-		caravan.TopicConsumer(right),
-	).
-		TopicProducer(out)
+	s := caravan.Zip(caravan.TopicConsumer(left), caravan.TopicConsumer(right)).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -158,8 +152,7 @@ func TestZipWith(t *testing.T) {
 	out := caravan.NewTopic[int]()
 
 	s := caravan.ZipWith(
-		caravan.TopicConsumer(left),
-		caravan.TopicConsumer(right),
+		caravan.TopicConsumer(left), caravan.TopicConsumer(right),
 		func(l, r int) int { return l + r },
 	).
 		TopicProducer(out)
@@ -263,9 +256,8 @@ func TestJoin(t *testing.T) {
 	outTopic := caravan.NewTopic[int]()
 
 	s := caravan.Join(
-		caravan.TopicConsumer(leftTopic),
-		caravan.TopicConsumer(rightTopic),
-		joinGreaterThan, joinSum,
+		caravan.TopicConsumer(leftTopic), caravan.TopicConsumer(rightTopic), joinGreaterThan,
+		joinSum,
 	).
 		TopicProducer(outTopic).
 		Start()

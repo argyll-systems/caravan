@@ -27,8 +27,8 @@ type (
 		mu      sync.Mutex
 	}
 
-	// segment manages a set of Log entries that include messages and the
-	// Time at which they were emitted
+	// segment manages a set of Log entries that include messages and the Time at which they were
+	// emitted
 	segment[Msg any] struct {
 		log     *log[Msg]
 		next    *segment[Msg]
@@ -38,8 +38,8 @@ type (
 		cap     uint32
 	}
 
-	// retentionQuery is called by Log in order to determine if a segment
-	// should be retained or discarded based on cursor positions
+	// retentionQuery is called by Log in order to determine if a segment should be retained or
+	// discarded based on cursor positions
 	retentionQuery[Msg any] func(*segment[Msg]) bool
 )
 

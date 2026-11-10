@@ -9,11 +9,10 @@ import (
 
 const backoffMultiplier = 2
 
-// Retry constructs a Processor that retries a mapping function on failure
-// with exponential backoff. Drops messages that fail after max attempts
+// Retry constructs a Processor that retries a mapping function on failure with exponential backoff.
+// Drops messages that fail after max attempts
 func Retry[From, To any](
-	fn func(From) (To, error), maxAttempts int,
-	initialBackoff time.Duration,
+	fn func(From) (To, error), maxAttempts int, initialBackoff time.Duration,
 ) stream.Processor[From, To] {
 	return func(c *context.Context[From, To]) {
 		for {

@@ -25,8 +25,8 @@ var (
 	ErrReceiverClosed = errors.New("receiver closed")
 )
 
-// Poll will wait up until the specified Duration for a message to possibly be
-// returned, advancing the Receiver's Cursor upon success
+// Poll will wait up until the specified Duration for a message to possibly be returned, advancing
+// the Receiver's Cursor upon success
 func Poll[Msg any](r Receiver[Msg], d time.Duration) (Msg, bool) {
 	select {
 	case <-time.After(d):

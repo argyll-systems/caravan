@@ -7,9 +7,7 @@ type Column[Msg, Value any] struct {
 }
 
 // NewColumn returns a named value selector
-func NewColumn[Msg, Value any](
-	n ColumnName, v ValueSelector[Msg, Value],
-) Column[Msg, Value] {
+func NewColumn[Msg, Value any](n ColumnName, v ValueSelector[Msg, Value]) Column[Msg, Value] {
 	return Column[Msg, Value]{
 		name:  n,
 		value: v,

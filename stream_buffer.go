@@ -16,9 +16,7 @@ type BatchPipeline[Msg any] struct {
 }
 
 // Buffer collects messages into batches
-func (p StreamPipeline[Msg]) Buffer(
-	size int, maxWait time.Duration,
-) BatchPipeline[Msg] {
+func (p StreamPipeline[Msg]) Buffer(size int, maxWait time.Duration) BatchPipeline[Msg] {
 	return BatchPipeline[Msg]{
 		source: _stream.Bind(p.source, node.Buffer[Msg](size, maxWait)),
 	}
@@ -62,10 +60,6 @@ func (b BatchPipeline[Msg]) TableBatchUpdate[Key comparable, Value any](
 }
 
 // TopicProducer completes a batched Stream by sending batches to a Topic
-func (b BatchPipeline[Msg]) TopicProducer(
-	t topic.Topic[[]Msg],
-) stream.Stream {
-	return _stream.New(
-		_stream.Bind(b.source, node.TopicProducer(t)),
-	)
+func (b BatchPipeline[Msg]) TopicProducer(t topic.Topic[[]Msg]) stream.Stream {
+	return _stream.New(_stream.Bind(b.source, node.TopicProducer(t)))
 }

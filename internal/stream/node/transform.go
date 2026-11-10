@@ -5,8 +5,8 @@ import (
 	"github.com/kode4food/caravan/stream/context"
 )
 
-// Filter constructs a Processor that will only forward its messages if the
-// provided function returns true
+// Filter constructs a Processor that will only forward its messages if the provided function
+// returns true
 func Filter[Msg any](fn func(Msg) bool) stream.Processor[Msg, Msg] {
 	return func(c *context.Context[Msg, Msg]) {
 		for {
@@ -18,8 +18,8 @@ func Filter[Msg any](fn func(Msg) bool) stream.Processor[Msg, Msg] {
 	}
 }
 
-// Map constructs a processor that maps the messages it sees into new messages
-// using the provided function
+// Map constructs a processor that maps the messages it sees into new messages using the provided
+// function
 func Map[From, To any](fn func(From) To) stream.Processor[From, To] {
 	return func(c *context.Context[From, To]) {
 		for {
@@ -31,8 +31,8 @@ func Map[From, To any](fn func(From) To) stream.Processor[From, To] {
 	}
 }
 
-// FlatMap constructs a Processor that maps each message to zero or more
-// messages and forwards them all downstream
+// FlatMap constructs a Processor that maps each message to zero or more messages and forwards them
+// all downstream
 func FlatMap[From, To any](fn func(From) []To) stream.Processor[From, To] {
 	return func(c *context.Context[From, To]) {
 		for {

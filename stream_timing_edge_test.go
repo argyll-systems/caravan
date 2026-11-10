@@ -16,9 +16,7 @@ func TestThrottleStreamIntegration(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Throttle(50 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Throttle(50 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 
@@ -66,9 +64,7 @@ func TestDebounceStreamIntegration(t *testing.T) {
 	in := caravan.NewTopic[string]()
 	out := caravan.NewTopic[string]()
 
-	s := caravan.TopicConsumer(in).
-		Debounce(50 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Debounce(50 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 
@@ -116,9 +112,7 @@ func TestDelayStreamIntegration(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Delay(30 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Delay(30 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 
@@ -161,9 +155,7 @@ func TestSampleStreamIntegration(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[int]()
 
-	s := caravan.TopicConsumer(in).
-		Sample(50 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Sample(50 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 
@@ -205,9 +197,7 @@ func TestDebounceTimerCleanup(t *testing.T) {
 	in := caravan.NewTopic[string]()
 	out := caravan.NewTopic[string]()
 
-	s := caravan.TopicConsumer(in).
-		Debounce(30 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Debounce(30 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 
@@ -240,9 +230,7 @@ func TestSampleFlushOnClose(t *testing.T) {
 	in := caravan.NewTopic[string]()
 	out := caravan.NewTopic[string]()
 
-	s := caravan.TopicConsumer(in).
-		Sample(100 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Sample(100 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 
@@ -261,8 +249,7 @@ func TestSampleFlushOnClose(t *testing.T) {
 	case msg := <-c.Receive():
 		as.Equal("final", msg)
 	case <-time.After(200 * time.Millisecond):
-		// Note: Sample might not flush if it's not in the right state
-		// This is acceptable behavior
+		// Note: Sample might not flush if it's not in the right state This is acceptable behavior
 	}
 
 	running.Stop()

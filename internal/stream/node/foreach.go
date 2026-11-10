@@ -5,8 +5,8 @@ import (
 	"github.com/kode4food/caravan/stream/context"
 )
 
-// ForEach constructs a processor that performs an action on the messages it
-// sees using the provided function, and then forwards the message
+// ForEach constructs a processor that performs an action on the messages it sees using the provided
+// function, and then forwards the message
 func ForEach[Msg any](fn func(Msg)) stream.Processor[Msg, Msg] {
 	return func(c *context.Context[Msg, Msg]) {
 		for {

@@ -17,8 +17,7 @@ func Take[Msg any](n int) stream.Processor[Msg, Msg] {
 	})
 }
 
-// TakeWhile constructs a Processor that forwards messages until the
-// predicate returns false
+// TakeWhile constructs a Processor that forwards messages until the predicate returns false
 func TakeWhile[Msg any](pred func(Msg) bool) stream.Processor[Msg, Msg] {
 	return func(c *context.Context[Msg, Msg]) {
 		for {
@@ -46,8 +45,7 @@ func Skip[Msg any](n int) stream.Processor[Msg, Msg] {
 	})
 }
 
-// SkipWhile constructs a Processor that skips messages until the predicate
-// returns false
+// SkipWhile constructs a Processor that skips messages until the predicate returns false
 func SkipWhile[Msg any](pred func(Msg) bool) stream.Processor[Msg, Msg] {
 	return func(c *context.Context[Msg, Msg]) {
 		skipping := true
@@ -69,8 +67,8 @@ func SkipWhile[Msg any](pred func(Msg) bool) stream.Processor[Msg, Msg] {
 	}
 }
 
-// Distinct constructs a Processor that removes consecutive duplicate messages
-// using the provided equality function
+// Distinct constructs a Processor that removes consecutive duplicate messages using the provided
+// equality function
 func Distinct[Msg any](
 	eq func(left, right Msg) bool,
 ) stream.Processor[Msg, Msg] {
@@ -96,8 +94,7 @@ func Distinct[Msg any](
 	}
 }
 
-// DistinctBy constructs a Processor that removes consecutive duplicates based
-// on a key function
+// DistinctBy constructs a Processor that removes consecutive duplicates based on a key function
 func DistinctBy[Msg any, Key comparable](
 	fn func(Msg) Key,
 ) stream.Processor[Msg, Msg] {

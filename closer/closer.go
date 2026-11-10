@@ -5,8 +5,8 @@ type Closer interface {
 	// Close will instruct the Closer to stop and free its resources
 	Close()
 
-	// IsClosed returns a channel that can participate in a select in order
-	// to determine whether the Closer has been closed
+	// IsClosed returns a channel that can participate in a select in order to determine whether the
+	// Closer has been closed
 	IsClosed() <-chan struct{}
 }
 

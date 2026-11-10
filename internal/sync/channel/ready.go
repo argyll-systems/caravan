@@ -2,9 +2,8 @@ package channel
 
 import "sync"
 
-// ReadyWait is a structure that manages a channel to be used for simple
-// readiness notification. The value of a structure like this over a Cond is
-// that a channel can participate in a select
+// ReadyWait is a structure that manages a channel to be used for simple readiness notification. The
+// value of a structure like this over a Cond is that a channel can participate in a select
 type ReadyWait struct {
 	ready  chan struct{}
 	mu     sync.Mutex
@@ -20,8 +19,7 @@ func NewReadyWait() *ReadyWait {
 	}
 }
 
-// Notify wakes up any process waiting on the ready channel without blocking
-// the calling routine
+// Notify wakes up any process waiting on the ready channel without blocking the calling routine
 func (r *ReadyWait) Notify() {
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -30,8 +28,8 @@ func (r *ReadyWait) Notify() {
 	}
 }
 
-// Wait returns the underlying channel and can be used to wait for the Notify
-// method having been called
+// Wait returns the underlying channel and can be used to wait for the Notify method having been
+// called
 func (r *ReadyWait) Wait() <-chan struct{} {
 	return r.ready
 }

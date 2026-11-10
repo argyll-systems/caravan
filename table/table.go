@@ -3,9 +3,8 @@ package table
 import "errors"
 
 type (
-	// Table associates a Key with multiple named Columns
-	// The Key and Columns are selected using an Updater. Multiple Updaters are
-	// able to act on a single Table
+	// Table associates a Key with multiple named Columns The Key and Columns are selected using an
+	// Updater. Multiple Updaters are able to act on a single Table
 	Table[Key comparable, Value any] interface {
 		// Columns will return the Column names defined for this Table
 		Columns() []ColumnName
@@ -32,12 +31,12 @@ type (
 	// ColumnName is exactly what you think it is
 	ColumnName string
 
-	// Getter is a function that is capable of retrieving a pre-defined set of
-	// column Values from a Table based on the provided Key
+	// Getter is a function that is capable of retrieving a pre-defined set of column Values from a
+	// Table based on the provided Key
 	Getter[Key comparable, Value any] func(Key) ([]Value, error)
 
-	// Setter is a function that is capable of updating a pre-defined set of
-	// column Values in a Table based on the provided Key
+	// Setter is a function that is capable of updating a pre-defined set of column Values in a
+	// Table based on the provided Key
 	Setter[Key comparable, Value any] func(Key, ...Value) error
 )
 

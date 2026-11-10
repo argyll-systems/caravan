@@ -13,9 +13,7 @@ func TestWindow(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[[]int]()
 
-	s := caravan.TopicConsumer(in).
-		Window(100 * time.Millisecond).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).Window(100 * time.Millisecond).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()
@@ -45,9 +43,7 @@ func TestSlidingWindow(t *testing.T) {
 	in := caravan.NewTopic[int]()
 	out := caravan.NewTopic[[]int]()
 
-	s := caravan.TopicConsumer(in).
-		SlidingWindow(3).
-		TopicProducer(out)
+	s := caravan.TopicConsumer(in).SlidingWindow(3).TopicProducer(out)
 
 	running := s.Start()
 	defer running.Stop()

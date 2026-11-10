@@ -9,15 +9,14 @@ import (
 )
 
 type (
-	// Stream is a process that performs the work assigned to it using the set
-	// of Processors provided to it when constructed
+	// Stream is a process that performs the work assigned to it using the set of Processors
+	// provided to it when constructed
 	Stream interface {
 		// Start begins background processing of the Stream
 		Start() Running
 
-		// StartWith begins background processing of the Stream, but gives the
-		// programmer first crack at the Advice being received on the Stream's
-		// monitor channel
+		// StartWith begins background processing of the Stream, but gives the programmer first
+		// crack at the Advice being received on the Stream's monitor channel
 		StartWith(AdviceHandler) Running
 	}
 
@@ -30,22 +29,20 @@ type (
 		IsRunning() bool
 	}
 
-	// AdviceHandler receives Stream monitor Advice before default handling
-	// Calling next() will ultimately invoke the default behavior for the
-	// received Advice. Not calling next() will short-circuit that behavior
+	// AdviceHandler receives Stream monitor Advice before default handling Calling next() will
+	// ultimately invoke the default behavior for the received Advice. Not calling next() will
+	// short-circuit that behavior
 	AdviceHandler func(a context.Advice, next func())
 
-	// Processor is a function that processes part of a Stream topology
-	// Recoverable and fatal errors can be sent to the context.Context's
-	// Monitor channel
+	// Processor is a function that processes part of a Stream topology Recoverable and fatal errors
+	// can be sent to the context.Context's Monitor channel
 	Processor[In, Out any] func(*context.Context[In, Out])
 
-	// Source messages are provided to a Processor that is meant to generate
-	// messages from a source outside its current Stream
+	// Source messages are provided to a Processor that is meant to generate messages from a source
+	// outside its current Stream
 	Source struct{}
 
-	// Sink messages are produced by a Processor that is meant to terminate a
-	// Stream
+	// Sink messages are produced by a Processor that is meant to terminate a Stream
 	Sink struct{}
 )
 

@@ -5,8 +5,8 @@ import (
 	"github.com/kode4food/caravan/stream/context"
 )
 
-// Reduce constructs a processor that reduces the messages it sees into some
-// form of aggregated messages, based on the provided function
+// Reduce constructs a processor that reduces the messages it sees into some form of aggregated
+// messages, based on the provided function
 func Reduce[In, Out any](r func(Out, In) Out) stream.Processor[In, Out] {
 	return reduce(r, func(c *context.Context[In, Out]) (Out, bool) {
 		var zero Out
@@ -17,9 +17,8 @@ func Reduce[In, Out any](r func(Out, In) Out) stream.Processor[In, Out] {
 	})
 }
 
-// ReduceFrom constructs a processor that reduces the messages it sees into
-// some form of aggregated messages, based on the provided function and an
-// initial message
+// ReduceFrom constructs a processor that reduces the messages it sees into some form of aggregated
+// messages, based on the provided function and an initial message
 func ReduceFrom[In, Out any](
 	r func(Out, In) Out, init Out,
 ) stream.Processor[In, Out] {
@@ -28,9 +27,9 @@ func ReduceFrom[In, Out any](
 	})
 }
 
-// Scan constructs a Processor that applies a reducer function to each message
-// and emits all intermediate results. Unlike Reduce which only emits the final
-// result, Scan emits after each message
+// Scan constructs a Processor that applies a reducer function to each message and emits all
+// intermediate results. Unlike Reduce which only emits the final result, Scan emits after each
+// message
 func Scan[In, Out any](r func(Out, In) Out) stream.Processor[In, Out] {
 	var zero Out
 	return reduce(r, func(_ *context.Context[In, Out]) (Out, bool) {
@@ -38,8 +37,8 @@ func Scan[In, Out any](r func(Out, In) Out) stream.Processor[In, Out] {
 	})
 }
 
-// ScanFrom constructs a Processor that applies a reducer function to each
-// message starting from an initial value, emitting all intermediate results
+// ScanFrom constructs a Processor that applies a reducer function to each message starting from an
+// initial value, emitting all intermediate results
 func ScanFrom[In, Out any](
 	r func(Out, In) Out, init Out,
 ) stream.Processor[In, Out] {
