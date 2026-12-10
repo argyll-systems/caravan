@@ -4,7 +4,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/kode4food/caravan/internal/sync/mutex"
+	"github.com/argyll-systems/caravan/internal/sync/mutex"
 )
 
 type (

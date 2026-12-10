@@ -1,8 +1,8 @@
 package node
 
 import (
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/stream/context"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/stream/context"
 )
 
 // Reduce constructs a processor that reduces the messages it sees into some form of aggregated

@@ -3,8 +3,8 @@ package node
 import (
 	"time"
 
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/stream/context"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/stream/context"
 )
 
 // Window constructs a Processor that collects messages into time-based windows. Emits a batch every

@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan/internal/sync/mutex"
+	"github.com/argyll-systems/caravan/internal/sync/mutex"
 )
 
 func TestInitialMutexBasics(t *testing.T) {

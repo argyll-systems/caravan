@@ -1,6 +1,6 @@
 package topic
 
-import "github.com/kode4food/caravan/closer"
+import "github.com/argyll-systems/caravan/closer"
 
 type topicCloser struct {
 	channel chan struct{}

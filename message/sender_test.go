@@ -5,8 +5,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan"
-	"github.com/kode4food/caravan/message"
+	"github.com/argyll-systems/caravan"
+	"github.com/argyll-systems/caravan/message"
 )
 
 func TestMustSend(t *testing.T) {

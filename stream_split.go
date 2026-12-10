@@ -1,11 +1,11 @@
 package caravan
 
 import (
-	_stream "github.com/kode4food/caravan/internal/stream"
-	"github.com/kode4food/caravan/internal/stream/node"
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/stream/context"
-	"github.com/kode4food/caravan/topic"
+	_stream "github.com/argyll-systems/caravan/internal/stream"
+	"github.com/argyll-systems/caravan/internal/stream/node"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/stream/context"
+	"github.com/argyll-systems/caravan/topic"
 )
 
 // StreamBranch builds one branch of a split Stream

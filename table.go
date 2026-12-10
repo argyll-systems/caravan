@@ -1,8 +1,8 @@
 package caravan
 
 import (
-	_table "github.com/kode4food/caravan/internal/table"
-	"github.com/kode4food/caravan/table"
+	_table "github.com/argyll-systems/caravan/internal/table"
+	"github.com/argyll-systems/caravan/table"
 )
 
 // NewTable returns an empty Table with the provided columns

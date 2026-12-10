@@ -2,7 +2,7 @@
 
 ### Stream Processing and State Management for Go
 
-![Build Status](https://github.com/kode4food/caravan/actions/workflows/build.yml/badge.svg) [![Code Coverage](https://qlty.sh/gh/kode4food/projects/caravan/coverage.svg)](https://qlty.sh/gh/kode4food/projects/caravan) [![Maintainability](https://qlty.sh/gh/kode4food/projects/caravan/maintainability.svg)](https://qlty.sh/gh/kode4food/projects/caravan) [![GitHub](https://img.shields.io/github/license/kode4food/caravan)](https://github.com/kode4food/caravan/blob/main/LICENSE)
+![Build Status](https://github.com/argyll-systems/caravan/actions/workflows/build.yml/badge.svg) [![Code Coverage](https://qlty.sh/gh/argyll-systems/projects/caravan/coverage.svg)](https://qlty.sh/gh/argyll-systems/projects/caravan) [![Maintainability](https://qlty.sh/gh/argyll-systems/projects/caravan/maintainability.svg)](https://qlty.sh/gh/argyll-systems/projects/caravan) [![GitHub](https://img.shields.io/github/license/argyll-systems/caravan)](https://github.com/argyll-systems/caravan/blob/main/LICENSE)
 
 Caravan is a Go library that provides powerful primitives for building in-process streaming applications with integrated state management. It combines reactive stream processing with efficient table operations to enable real-time data transformations, aggregations, and stateful workflows.
 
@@ -23,7 +23,7 @@ _This is a work in progress. The basics are there, but not yet ready for product
 Caravan requires Go 1.27 or later.
 
 ```bash
-go get github.com/kode4food/caravan
+go get github.com/argyll-systems/caravan
 ```
 
 ## Quick Start
@@ -33,7 +33,7 @@ go get github.com/kode4food/caravan
 Topics provide in-process FIFO message logs with independent consumer tracking:
 
 ```go
-import "github.com/kode4food/caravan"
+import "github.com/argyll-systems/caravan"
 
 // Create a topic
 topic := caravan.NewTopic[string]()
@@ -54,7 +54,7 @@ msg := <-consumer.Receive()
 Build composable stream processing pipelines:
 
 ```go
-import "github.com/kode4food/caravan"
+import "github.com/argyll-systems/caravan"
 
 type Order struct {
     ID     string
@@ -86,8 +86,8 @@ Efficient key-value storage with column-based operations:
 
 ```go
 import (
-    "github.com/kode4food/caravan"
-    "github.com/kode4food/caravan/table"
+    "github.com/argyll-systems/caravan"
+    "github.com/argyll-systems/caravan/table"
 )
 
 type User struct {

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/kode4food/caravan/closer"
+	"github.com/argyll-systems/caravan/closer"
 )
 
 type (

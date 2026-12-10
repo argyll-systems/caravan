@@ -1,6 +1,6 @@
 package caravan
 
-import "github.com/kode4food/caravan/internal/stream/node"
+import "github.com/argyll-systems/caravan/internal/stream/node"
 
 // Filter forwards messages accepted by the predicate
 func (p StreamPipeline[Msg]) Filter(

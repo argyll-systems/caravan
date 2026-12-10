@@ -5,8 +5,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan"
-	"github.com/kode4food/caravan/table"
+	"github.com/argyll-systems/caravan"
+	"github.com/argyll-systems/caravan/table"
 )
 
 type updaterMessage struct {

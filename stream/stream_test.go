@@ -7,9 +7,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	testutil "github.com/kode4food/caravan/internal/testing"
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/stream/context"
+	testutil "github.com/argyll-systems/caravan/internal/testing"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/stream/context"
 )
 
 func TestProcessorStart(t *testing.T) {

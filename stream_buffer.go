@@ -3,11 +3,11 @@ package caravan
 import (
 	"time"
 
-	_stream "github.com/kode4food/caravan/internal/stream"
-	"github.com/kode4food/caravan/internal/stream/node"
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/table"
-	"github.com/kode4food/caravan/topic"
+	_stream "github.com/argyll-systems/caravan/internal/stream"
+	"github.com/argyll-systems/caravan/internal/stream/node"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/table"
+	"github.com/argyll-systems/caravan/topic"
 )
 
 // BatchPipeline builds the remaining stages of a batched Stream

@@ -3,7 +3,7 @@
 ## Project
 
 In-process generic Go message streams. Module:
-`github.com/kode4food/caravan`.
+`github.com/argyll-systems/caravan`.
 
 ## Exact Scope
 

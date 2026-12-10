@@ -1,8 +1,8 @@
 package caravan
 
 import (
-	_topic "github.com/kode4food/caravan/internal/topic"
-	"github.com/kode4food/caravan/topic"
+	_topic "github.com/argyll-systems/caravan/internal/topic"
+	"github.com/argyll-systems/caravan/topic"
 )
 
 // NewTopic returns an empty Topic

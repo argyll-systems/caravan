@@ -1,6 +1,6 @@
 package caravan
 
-import "github.com/kode4food/caravan/internal/stream/node"
+import "github.com/argyll-systems/caravan/internal/stream/node"
 
 // Reduce reduces messages into an aggregate
 func (p StreamPipeline[In]) Reduce[Out any](

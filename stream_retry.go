@@ -3,7 +3,7 @@ package caravan
 import (
 	"time"
 
-	"github.com/kode4food/caravan/internal/stream/node"
+	"github.com/argyll-systems/caravan/internal/stream/node"
 )
 
 // Retry retries failed mappings with exponential backoff

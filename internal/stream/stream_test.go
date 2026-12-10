@@ -6,10 +6,10 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	_stream "github.com/kode4food/caravan/internal/stream"
-	"github.com/kode4food/caravan/internal/stream/node"
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/stream/context"
+	_stream "github.com/argyll-systems/caravan/internal/stream"
+	"github.com/argyll-systems/caravan/internal/stream/node"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/stream/context"
 )
 
 func newGeneratingStream(value any) stream.Stream {

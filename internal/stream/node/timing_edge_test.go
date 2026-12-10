@@ -6,8 +6,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan/internal/stream/node"
-	"github.com/kode4food/caravan/stream/context"
+	"github.com/argyll-systems/caravan/internal/stream/node"
+	"github.com/argyll-systems/caravan/stream/context"
 )
 
 func TestThrottleClose(t *testing.T) {

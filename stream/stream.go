@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/kode4food/caravan/stream/context"
+	"github.com/argyll-systems/caravan/stream/context"
 )
 
 type (

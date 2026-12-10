@@ -8,7 +8,7 @@ package main
 import (
     "fmt"
 
-    "github.com/kode4food/caravan"
+    "github.com/argyll-systems/caravan"
 )
 
 func main() {

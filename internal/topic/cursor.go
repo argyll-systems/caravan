@@ -5,8 +5,8 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/kode4food/caravan/closer"
-	"github.com/kode4food/caravan/internal/sync/channel"
+	"github.com/argyll-systems/caravan/closer"
+	"github.com/argyll-systems/caravan/internal/sync/channel"
 )
 
 type (

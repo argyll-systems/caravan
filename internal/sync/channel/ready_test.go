@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan/internal/sync/channel"
+	"github.com/argyll-systems/caravan/internal/sync/channel"
 )
 
 func TestReadyWait(t *testing.T) {

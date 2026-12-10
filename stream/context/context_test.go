@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan/stream/context"
+	"github.com/argyll-systems/caravan/stream/context"
 )
 
 func TestOpenContext(t *testing.T) {

@@ -1,9 +1,9 @@
 package node
 
 import (
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/stream/context"
-	"github.com/kode4food/caravan/table"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/stream/context"
+	"github.com/argyll-systems/caravan/table"
 )
 
 // TableLookup performs a lookup on a table using the provided message. The Key extracts a Key from

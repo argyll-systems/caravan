@@ -8,10 +8,10 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan"
-	"github.com/kode4food/caravan/closer"
-	testutil "github.com/kode4food/caravan/internal/testing"
-	"github.com/kode4food/caravan/message"
+	"github.com/argyll-systems/caravan"
+	"github.com/argyll-systems/caravan/closer"
+	testutil "github.com/argyll-systems/caravan/internal/testing"
+	"github.com/argyll-systems/caravan/message"
 )
 
 func TestConsumerClosed(t *testing.T) {

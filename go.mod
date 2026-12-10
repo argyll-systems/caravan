@@ -1,4 +1,4 @@
-module github.com/kode4food/caravan
+module github.com/argyll-systems/caravan
 
 go 1.27.0
 

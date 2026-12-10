@@ -1,6 +1,6 @@
 package caravan
 
-import "github.com/kode4food/caravan/internal/stream/node"
+import "github.com/argyll-systems/caravan/internal/stream/node"
 
 // Take forwards only the first n messages
 func (p StreamPipeline[Msg]) Take(n int) StreamPipeline[Msg] {

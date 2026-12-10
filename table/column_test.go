@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan/table"
+	"github.com/argyll-systems/caravan/table"
 )
 
 func TestColumn(t *testing.T) {

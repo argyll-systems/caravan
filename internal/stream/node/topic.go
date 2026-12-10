@@ -1,9 +1,9 @@
 package node
 
 import (
-	"github.com/kode4food/caravan/topic"
+	"github.com/argyll-systems/caravan/topic"
 
-	"github.com/kode4food/caravan/stream"
+	"github.com/argyll-systems/caravan/stream"
 )
 
 // TopicConsumer constructs a processor that receives from the provided Topic every time it's

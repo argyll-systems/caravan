@@ -7,12 +7,12 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan"
-	_stream "github.com/kode4food/caravan/internal/stream"
-	"github.com/kode4food/caravan/internal/stream/node"
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/stream/context"
-	"github.com/kode4food/caravan/table"
+	"github.com/argyll-systems/caravan"
+	_stream "github.com/argyll-systems/caravan/internal/stream"
+	"github.com/argyll-systems/caravan/internal/stream/node"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/stream/context"
+	"github.com/argyll-systems/caravan/table"
 )
 
 type (

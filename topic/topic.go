@@ -1,6 +1,6 @@
 package topic
 
-import "github.com/kode4food/caravan/message"
+import "github.com/argyll-systems/caravan/message"
 
 type (
 	// Topic is where you put your stuff. They are implemented as a first-in-first-out (FIFO) Log

@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan"
+	"github.com/argyll-systems/caravan"
 )
 
 func TestThrottle(t *testing.T) {

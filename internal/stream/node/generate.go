@@ -1,8 +1,8 @@
 package node
 
 import (
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/stream/context"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/stream/context"
 )
 
 // Generate produces one message for each source request

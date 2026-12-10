@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan/closer"
+	"github.com/argyll-systems/caravan/closer"
 )
 
 // mockCloser is a test implementation of the Closer interface

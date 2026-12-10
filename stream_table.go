@@ -1,8 +1,8 @@
 package caravan
 
 import (
-	"github.com/kode4food/caravan/internal/stream/node"
-	"github.com/kode4food/caravan/table"
+	"github.com/argyll-systems/caravan/internal/stream/node"
+	"github.com/argyll-systems/caravan/table"
 )
 
 // TableLookup looks up one Table value for each message

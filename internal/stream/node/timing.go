@@ -3,8 +3,8 @@ package node
 import (
 	"time"
 
-	"github.com/kode4food/caravan/stream"
-	"github.com/kode4food/caravan/stream/context"
+	"github.com/argyll-systems/caravan/stream"
+	"github.com/argyll-systems/caravan/stream/context"
 )
 
 // Throttle constructs a Processor that limits message emission to at most one message per specified

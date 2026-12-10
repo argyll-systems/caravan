@@ -1,8 +1,8 @@
 package caravan
 
 import (
-	"github.com/kode4food/caravan/internal/stream/node"
-	"github.com/kode4food/caravan/stream"
+	"github.com/argyll-systems/caravan/internal/stream/node"
+	"github.com/argyll-systems/caravan/stream"
 )
 
 // Pair contains one value from each of two Streams

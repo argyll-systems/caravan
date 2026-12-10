@@ -1,6 +1,6 @@
 package table
 
-import "github.com/kode4food/caravan/table"
+import "github.com/argyll-systems/caravan/table"
 
 type updater[Msg any, Key comparable, Value any] struct {
 	table   table.Table[Key, Value]

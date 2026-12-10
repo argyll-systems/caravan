@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/kode4food/caravan/table"
+	"github.com/argyll-systems/caravan/table"
 )
 
 type store[Key comparable, Value any] struct {

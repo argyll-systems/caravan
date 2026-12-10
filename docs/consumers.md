@@ -15,8 +15,8 @@ import (
     "fmt"
     "time"
 
-    "github.com/kode4food/caravan"
-	"github.com/kode4food/caravan/message"
+    "github.com/argyll-systems/caravan"
+	"github.com/argyll-systems/caravan/message"
 )
 
 func main() {
@@ -41,7 +41,7 @@ package main
 import (
     "fmt"
 
-    "github.com/kode4food/caravan"
+    "github.com/argyll-systems/caravan"
 )
 
 func main() {

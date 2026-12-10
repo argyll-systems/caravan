@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/kode4food/caravan"
+	"github.com/argyll-systems/caravan"
 )
 
 func TestNewTopic(t *testing.T) {

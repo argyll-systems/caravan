@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kode4food/caravan"
-	"github.com/kode4food/caravan/table"
+	"github.com/argyll-systems/caravan"
+	"github.com/argyll-systems/caravan/table"
 )
 
 // Example: Real-time order processing with table operations
